@@ -1,6 +1,6 @@
 # Agent Guide
 
-This file defines how AI agents should work in this repository. Rules here apply to the entire repository. For package-specific rules, see the nested `AGENTS.md` files listed below.
+This file defines how AI agents should work in this repository. Rules here apply to the entire repository. For package-specific rules, see the nested `AGENTS.md` files listed below. When rules conflict, the more specific rule wins over the more general one.
 
 ## Language
 
