@@ -173,6 +173,10 @@
   body {
     @apply bg-background text-foreground scheme-light dark:scheme-dark;
   }
+  /* Narrow embeds keep the layout readable and scroll sideways instead. */
+  html {
+    min-width: 320px;
+  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
