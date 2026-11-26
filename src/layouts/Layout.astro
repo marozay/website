@@ -6,6 +6,15 @@ import { ThemeInitScript } from "@starwind-ui/astro/theme";
 import Header from "@/widgets/header.astro";
 import noise from "@/assets/white-noise.webp";
 
+export interface Props {
+  /** Page title; falls back to the site default. */
+  title?: string;
+  /** Keep the page out of search indexes. */
+  noindex?: boolean;
+}
+
+const { title = "Egor Morozov | Fullstack Developer", noindex = false } = Astro.props;
+
 // In this case (grain texture) AVIF reduces image weight
 const grain = await getImage({
   src: noise,
@@ -43,13 +52,14 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={DESCRIPTION} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="ard" href="/.well-known/ard.json" />
+    {noindex && <meta name="robots" content="noindex" />}
     <ClientRouter />
     <ThemeInitScript />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-jetbrains-mono" preload />
-    <title>Egor Morozov | Fullstack Developer</title>
+    <title>{title}</title>
     <script type="application/ld+json" set:html={personJson} />
   </head>
 
