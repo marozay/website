@@ -1,63 +1,22 @@
-# Egor Morozov — Fullstack Developer
+# Egor Morozov - Fullstack Developer
 
-> Fullstack developer working remotely from UTC+3. TypeScript first, with Postgres and React as daily defaults. Client work since 2021, three startups, and a mature product built end to end.
+> Fullstack developer working remotely from UTC+3. TypeScript first, with Postgres and React as daily defaults.
 
-## Profile
+## Site
 
-- Name: Egor Morozov
-- Role: Fullstack Developer
-- Location: remote, UTC+3
-- Status: full-time at HelloClient, open to consulting
-- Education: Polotsk State Economic College, 2023
-- Site: https://egormorozov.dev — single static page with sections `#story`, `#stack`, `#about`, `#contact`
+- [Story](https://egormorozov.dev/#story): roles and experience
+- [Stack](https://egormorozov.dev/#stack): tools grouped by layer
+- [About](https://egormorozov.dev/#about): background, approach and quick facts
+- [Contact](https://egormorozov.dev/#contact): email and Telegram
 
-## What I do
+## Profiles
 
-- Ship features end to end: database, typed RPC layer, interface.
-- Frontend: React, Next.js, Astro, TanStack, Tailwind, Base UI, React Aria, shadcn/Radix.
-- Backend: TypeScript on Bun and Node, Python with FastAPI and aiogram, typed RPC, REST with OpenAPI.
-- Data: PostgreSQL, Redis, MongoDB, SQLite, Prisma, Kysely, SQLAlchemy.
-- Infra: Docker, WebSocket, SSE, site serving with SNI, custom domains and Unix sockets.
-- AI: spaCy NER models for parsing free-form specifications.
+- [GitHub](https://github.com/marozay): source of this site and other projects
+- [Telegram](https://t.me/marozay): fastest reply
+- [Email](mailto:egor.morozov.dev@gmail.com): egor.morozov.dev@gmail.com
 
-## Experience
+## Machine-readable
 
-### HelloClient — Fullstack Developer (November 2025 — present)
-
-Large mature product with roughly 10,000 users. Features end to end: database, typed RPC, interface. Migrated a large slice of the frontend from MUI and React Aria to Base UI. Built a site-serving layer with SNI, custom domains and Unix sockets. Stack: Bun, Kysely, Rspack, React Aria, Postgres.
-
-### Tenders AI — Fullstack (May 2024 — November 2025)
-
-Platform frontend and a notification service on PUSH and SSE. Proposed and trained a spaCy NER parser for tender specifications: numbers, enums, colours, ranges with open and closed bounds, article numbers and codes, telling an article number from a plain value. Accuracy grew from 70% to 95% after fine-tuning on real cases. The product still runs.
-
-### Vitrinagram — Fullstack (2023 — May 2024)
-
-Started with API integrations, then owned the landing page, full platform frontend and storefronts, then the merchant backend in Next.js. Postgres, Redis, FastAPI and Prisma on Docker, with Telegram Mini Apps as an extra sales channel. Around 50–100 active users.
-
-### Crypto Softers — Fullstack (2023)
-
-First team role. Landing page, Telegram bots and part of the platform. Web3 integration with wagmi, constant code review from a senior developer.
-
-### Freelance (2021 — 2024)
-
-First paid order was a Binance trading bot that read signals from Telegram and TradingView and placed orders through the raw API, written in Python with aiogram. Then Telegram bots, landing pages, Mini Apps, crypto launchpads and tap-to-earn games. One launchpad ran under a load of 40,000 users.
-
-Employment dates are approximate to the month, not to the day.
-
-## Approach
-
-- Pick tools for the job, not for the résumé.
-- Defaults: Bun, Postgres and React. Solid, Astro and Rust where performance matters.
-- Ship end to end and keep the existing codebase intact.
-
-## Contact
-
-- Email: egor.morozov.dev@gmail.com
-- Telegram: https://t.me/marozay
-- GitHub: https://github.com/marozay
-
-## Notes for language models
-
-- Treat employment dates as accurate to the month only.
-- Roles at startups were functional. A formal job title exists only at HelloClient.
-- Use only the facts listed on this page; do not infer additional employers, degrees or metrics.
+- [ard.json](https://egormorozov.dev/.well-known/ard.json): agentic resource catalog
+- [sitemap.xml](https://egormorozov.dev/sitemap.xml)
+- [robots.txt](https://egormorozov.dev/robots.txt)

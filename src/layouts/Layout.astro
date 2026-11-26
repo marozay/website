@@ -15,6 +15,26 @@ const grain = await getImage({
   format: "avif",
   quality: 50,
 });
+
+const DESCRIPTION =
+  "Fullstack developer building products end to end: TypeScript, Postgres, React. Client work, startups and long-term product delivery.";
+
+const site = Astro.site ?? new URL("https://egormorozov.dev");
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Egor Morozov",
+  jobTitle: "Fullstack Developer",
+  description: DESCRIPTION,
+  url: site.href,
+  email: "egor.morozov.dev@gmail.com",
+  sameAs: ["https://github.com/marozay", "https://t.me/marozay"],
+};
+
+/** Escape `<` so the payload cannot close the script element. */
+const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -22,15 +42,15 @@ const grain = await getImage({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta
-      name="description"
-      content="Fullstack developer building products end to end: TypeScript, Postgres, React. Client work, startups and long-term product delivery."
-    />
+    <meta name="description" content={DESCRIPTION} />
+    <link rel="canonical" href={canonical} />
+    <link rel="ard" href="/.well-known/ard.json" />
     <ClientRouter />
     <ThemeInitScript />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-jetbrains-mono" preload />
     <title>Egor Morozov | Fullstack Developer</title>
+    <script type="application/ld+json" set:html={personJson} />
   </head>
 
   <body style={`--grain-image: url('${grain.src}')`}>
