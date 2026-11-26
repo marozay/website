@@ -171,6 +171,9 @@ void main() {
     const canvas = root.querySelector<HTMLCanvasElement>(".dot-grid__canvas");
     if (!canvas) return null;
 
+    // Touch devices get a CSS pattern instead: a full-page canvas exceeds GPU limits.
+    if (window.matchMedia("(pointer: coarse)").matches) return null;
+
     const gl = canvas.getContext("webgl2", {
       alpha: true,
       premultipliedAlpha: true,
@@ -233,10 +236,8 @@ void main() {
     gl.vertexAttribDivisor(2, 1);
     gl.bindVertexArray(null);
 
-    // Coarse pointer means touch or a TV remote: no cursor, no interaction.
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    const interactive = !reduced && !coarse;
+    const interactive = !reduced;
 
     const view = { width: 0, height: 0, ratio: 1 };
     const grid = { count: 0, cols: 1, rows: 1, cell: 1 };
@@ -459,9 +460,11 @@ void main() {
 
     const resize = (): void => {
       const rect = canvas.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       const width = Math.max(1, Math.round(rect.width));
       const height = Math.max(1, Math.round(rect.height));
+      // Oversize buffers clamp on some GPUs and the canvas then stretches.
+      const limit = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2, limit / width, limit / height);
       if (width === view.width && height === view.height && ratio === view.ratio) return;
       Object.assign(view, { width, height, ratio });
       canvas.width = Math.round(width * ratio);

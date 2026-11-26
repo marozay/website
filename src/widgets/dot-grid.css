@@ -12,3 +12,19 @@
   height: 100%;
   pointer-events: none;
 }
+
+/* Touch has no cursor, so a static pattern replaces the shader. */
+@media (pointer: coarse) {
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      var(--grid-color, var(--border, #e2e8f0)) 2.2px,
+      transparent 2.7px
+    );
+    background-size: 23px 23px;
+  }
+
+  .dot-grid__canvas {
+    display: none;
+  }
+}
