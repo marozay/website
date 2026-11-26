@@ -54,6 +54,9 @@ This file defines how AI agents should work in this repository. Rules here apply
 9. **Do not use browser automation without an explicit request.**
    Do not drive a browser to check the site: Puppeteer, Playwright, Selenium, Chrome DevTools Protocol, or `chrome --headless`.
 
+10. **Finish every code change with checks.**
+    After the last edit, run `bun run typecheck` and `bun run lint:fix`. Do not report completion while either fails.
+
 ## Documentation
 
 This is an Astro project. Astro is not a traditional SPA framework: it ships zero client-side JavaScript by default, renders static HTML/CSS at build time or on the server (Islands Architecture), and hydrates interactive UI islands selectively via client:* directives. Do not port SPA or client-first patterns.
