@@ -6,6 +6,16 @@
 @theme {
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-lead: lead-sheen 12s linear infinite;
+
+  @keyframes lead-sheen {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 200% 50%;
+    }
+  }
 
   @keyframes accordion-down {
     from {
@@ -76,6 +86,27 @@
   --color-sidebar-outline: var(--sidebar-outline);
 }
 
+/* Section accent: gradient text that stays legible in both themes. */
+@utility lead-label {
+  background-image: linear-gradient(
+    100deg,
+    var(--lead-from) 0%,
+    var(--lead-to) 50%,
+    var(--lead-from) 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: var(--animate-lead);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-label {
+    animation: none;
+  }
+}
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
@@ -109,6 +140,9 @@
   /* Palette has no outline token; the focus ring color is the closest match. */
   --outline: #3b82f6;
   --grid-color: #e2e8f0;
+  /* Gradient ends stay at AA contrast on the light background. */
+  --lead-from: #1d4ed8;
+  --lead-to: #047857;
   --radius: 0.625rem;
 
   /* sidebar variables */
@@ -154,6 +188,9 @@
   --input: #334155;
   --outline: #3b82f6;
   --grid-color: #161b26;
+  /* Gradient ends stay at AA contrast on the dark background. */
+  --lead-from: #60a5fa;
+  --lead-to: #34d399;
 
   /* sidebars variables */
   --sidebar-background: var(--surface);
