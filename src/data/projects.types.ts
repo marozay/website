@@ -1,6 +1,14 @@
 import type { YearMonth } from "../lib/format";
 import type { Technology } from "./technologies.types";
 
+/** Screenshot of a shipped interface. */
+export interface ProjectImage {
+  /** Path under `src/assets/projects`. */
+  file: string;
+  /** Text alternative for readers without the image. */
+  alt: string;
+}
+
 /** Single engagement shown in timeline. */
 export interface Project {
   /** Project identifier. */
@@ -20,7 +28,7 @@ export interface Project {
   endDate: YearMonth | null;
 
   /** Ordered gallery; first image serves as thumbnail. */
-  images: string[];
+  images: ProjectImage[];
   /** Tools used on project. */
   stack: Technology[];
 }
