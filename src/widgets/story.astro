@@ -1,18 +1,44 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { Badge } from "@/components/badge";
 import { projects } from "@/data/projects";
 import { formatDate, formatDuration } from "@/lib/format";
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>("/src/assets/projects/**/*.png", {
+  eager: true,
+});
+
+const entries = Object.values(projects).map((project) => {
+  const image = project.images[0];
+  const module = image ? screenshots[`/src/assets/projects/${image.file}`] : undefined;
+  return {
+    project,
+    thumb: image && module ? { src: module.default, alt: image.alt } : null,
+  };
+});
 ---
 
 <h2 class="text-3xl font-semibold">Story</h2>
 
 <ul class="relative mt-10 flex flex-col gap-4 py-6 before:absolute before:top-0 before:left-2 before:block before:h-full before:w-px before:bg-[linear-gradient(to_bottom,transparent,var(--border)_2.5rem,var(--border)_calc(100%-2.5rem),transparent)] md:before:left-1/2 md:before:-translate-x-1/2">
-  {Object.values(projects).map((project) => (
+  {entries.map(({ project, thumb }) => (
     <li
       data-story-item
       class="relative flex justify-end pl-8 opacity-0 transition translate-y-16 duration-300 ease-out data-visible:translate-y-0 data-visible:opacity-100 md:justify-start md:pl-[unset] md:even:justify-end before:absolute before:top-7 before:left-0 before:block before:h-px before:w-1/2 before:bg-border md:even:before:left-1/2 after:absolute after:top-5 after:left-0 after:block after:size-4 after:rounded-full after:border-2 after:border-border after:bg-background after:outline-4 after:outline-background md:after:left-1/2 md:after:-translate-x-1/2"
     >
-      <div class="relative w-full rounded-lg border border-border bg-surface shadow-md md:w-[calc(50%-1.5rem)]">
+      <div class="relative w-full overflow-hidden rounded-lg border border-border bg-surface shadow-md md:w-[calc(50%-1.5rem)]">
+        {thumb && (
+          <Image
+            src={thumb.src}
+            alt={thumb.alt}
+            widths={[480, 960]}
+            sizes="(min-width: 768px) 45vw, 100vw"
+            loading="lazy"
+            class="aspect-[16/9] w-full border-b border-border object-cover object-top"
+          />
+        )}
+
         <article class="p-4">
           <time datetime={project.startDate} class="text-xs text-muted-foreground">
             {`${formatDate(project.startDate)} - ${project.endDate ? formatDate(project.endDate) : "Now"} (${formatDuration(project.startDate, project.endDate)})`}
