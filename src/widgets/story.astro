@@ -1,7 +1,7 @@
 ---
 import { Badge } from "@/components/badge";
 import { projects } from "@/data/projects";
-import { formatDate, formatDuration, toIsoDate } from "@/lib/format";
+import { formatDate, formatDuration } from "@/lib/format";
 ---
 
 <h2 class="text-3xl font-semibold">Story</h2>
@@ -14,10 +14,10 @@ import { formatDate, formatDuration, toIsoDate } from "@/lib/format";
     >
       <div class="relative w-full rounded-lg border border-border bg-surface shadow-md md:w-[calc(50%-1.5rem)]">
         <article class="p-4">
-          <time datetime={toIsoDate(project.startDate)} class="text-xs text-muted-foreground">
+          <time datetime={project.startDate} class="text-xs text-muted-foreground">
             {formatDate(project.startDate)} -{" "}
             {project.endDate ? formatDate(project.endDate) : "Now"}(
-            {formatDuration(project.startDate, project.endDate ?? undefined)})
+            {formatDuration(project.startDate, project.endDate)})
           </time>
           <h3 class="mt-2 text-2xl">
             {project.title}, {project.role}{" "}

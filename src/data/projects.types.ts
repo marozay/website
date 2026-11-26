@@ -1,3 +1,4 @@
+import type { YearMonth } from "../lib/format";
 import type { Technology } from "./technologies.types";
 
 /** Single engagement shown in timeline. */
@@ -13,10 +14,10 @@ export interface Project {
   /** Job title */
   role: string;
 
-  /** First working day. */
-  startDate: Date;
-  /** Last working day; null marks ongoing work. */
-  endDate: Date | null;
+  /** First working month. */
+  startDate: YearMonth;
+  /** Last working month; null marks ongoing work. */
+  endDate: YearMonth | null;
 
   /** Ordered gallery; first image serves as thumbnail. */
   images: string[];

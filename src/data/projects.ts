@@ -10,8 +10,8 @@ export const allProjects = {
     shortDescription: "Telegram bots, landing pages and Mini Apps for clients.",
     fullDescription:
       "Started my developer journey here to gain real hands-on experience. I built various small-to-medium projects for clients, mostly focusing on <strong>Telegram bots</strong>, responsive <strong>landing pages</strong>, and <strong>Telegram Mini Apps</strong> (TMA). It was a great time to learn how to code, solve real problems, and work with clients.",
-    startDate: new Date("2021-09-01T00:00:00Z"),
-    endDate: new Date("2023-02-28T00:00:00Z"),
+    startDate: "2021-09",
+    endDate: "2023-02",
     images: [],
     stack: [
       technologies.python,
@@ -30,8 +30,8 @@ export const allProjects = {
     shortDescription: "First team role; Web3 product work under code review.",
     fullDescription:
       "My first experience working in a real development team. Working under the guidance of an experienced developer helped me level up my skills quickly through tasks and code reviews. This is also where I got my first hands-on experience with Web3 technologies.",
-    startDate: new Date("2023-02-01T00:00:00Z"),
-    endDate: new Date("2023-08-31T00:00:00Z"),
+    startDate: "2023-02",
+    endDate: "2023-08",
     images: [],
     stack: [
       technologies.react,
@@ -49,8 +49,8 @@ export const allProjects = {
     shortDescription: "Full-stack feature delivery across frontend and backend.",
     fullDescription:
       "With some solid experience already under my belt, I joined the team to handle a wide variety of tasks. I worked across the entire stack, shifting smoothly between frontend and backend development to deliver features end-to-end.",
-    startDate: new Date("2023-08-01T00:00:00Z"),
-    endDate: new Date("2024-05-31T00:00:00Z"),
+    startDate: "2023-08",
+    endDate: "2024-05",
     images: [],
     stack: [
       technologies.react,
@@ -69,8 +69,8 @@ export const allProjects = {
     shortDescription: "Lead frontend plus an NLP parser for product specs.",
     fullDescription:
       "Served as the Lead Frontend Developer. During a team creative block, I stepped up and brought an innovative solution by diving into NLP. I successfully (yet accidentally 😆) implemented an AI feature that recognized and parsed freely-written product specifications, which helped the project move forward.",
-    startDate: new Date("2024-05-01T00:00:00Z"),
-    endDate: new Date("2025-11-10T00:00:00Z"),
+    startDate: "2024-05",
+    endDate: "2025-11",
     images: [],
     stack: [
       technologies.react,
@@ -89,7 +89,7 @@ export const allProjects = {
     shortDescription: "Large mature product; backend depth and Postgres tuning.",
     fullDescription:
       "Working on a large, mature product, consistently shipping new features while maintaining strict quality control and optimization standards. This fast-paced yet stable environment allowed me to dive much deeper into the backend, mastering complex architectural trade-offs and optimizing PostgreSQL.",
-    startDate: new Date("2025-11-18T00:00:00Z"),
+    startDate: "2025-11",
     endDate: null,
     images: [],
     stack: [
