@@ -15,9 +15,7 @@ import { formatDate, formatDuration } from "@/lib/format";
       <div class="relative w-full rounded-lg border border-border bg-surface shadow-md md:w-[calc(50%-1.5rem)]">
         <article class="p-4">
           <time datetime={project.startDate} class="text-xs text-muted-foreground">
-            {formatDate(project.startDate)} -{" "}
-            {project.endDate ? formatDate(project.endDate) : "Now"}(
-            {formatDuration(project.startDate, project.endDate)})
+            {`${formatDate(project.startDate)} - ${project.endDate ? formatDate(project.endDate) : "Now"} (${formatDuration(project.startDate, project.endDate)})`}
           </time>
           <h3 class="mt-2 text-2xl">
             {project.title}, {project.role}{" "}
