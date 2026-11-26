@@ -72,3 +72,5 @@ Consult these guides before working on related tasks:
 ## UI primitives
 
 Starwind UI supplies the accessible primitives and the styled components under `src/components`. Read the agent index before adding or changing UI: https://starwind.dev/llms.txt
+
+- The Starwind CLI can change dependency versions in `package.json` and `bun.lock` when it adds or updates a component. Inspect the diff after every run, track those bumps, and revert the ones the component does not need.
