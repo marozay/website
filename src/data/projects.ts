@@ -7,9 +7,10 @@ export const allProjects = {
   freelance: {
     title: "Freelance",
     role: "Fullstack",
-    shortDescription: "Telegram bots, landing pages and Mini Apps for clients.",
+    shortDescription:
+      "Client work across many projects; highlights include a 40k-user launchpad and a Binance trading bot.",
     fullDescription:
-      "Started my developer journey here to gain real hands-on experience. I built various small-to-medium projects for clients, mostly focusing on <strong>Telegram bots</strong>, responsive <strong>landing pages</strong>, and <strong>Telegram Mini Apps</strong> (TMA). It was a great time to learn how to code, solve real problems, and work with clients.",
+      "Independent client work across many projects — Telegram bots, landing pages, and Mini Apps. Two highlights: with a backend developer, a launchpad with interactive 3D and a realtime pay chat that held a <strong>40k-user spike</strong> on launch; and a Binance trading bot, where the API had no stop-loss order, so I found a workaround and shipped it.",
     startDate: "2021-09",
     endDate: "2023-03",
     images: [
@@ -39,10 +40,11 @@ export const allProjects = {
   },
   cryptoSofters: {
     title: "Crypto Softers",
-    role: "Fullstack (Full-time → Part-time)",
-    shortDescription: "First team role; Web3 product work under code review.",
+    role: "Frontend & Telegram bots",
+    shortDescription:
+      "Marketplace for crypto automation tools; frontend and Telegram bots under code review.",
     fullDescription:
-      "My first real team role — started full-time, building the landing page, Telegram bots and core platform features under strict code review from a senior developer. When Vitrinagram started, I moved to part-time and kept both going. This is also where Web3 stopped being theory.",
+      "First team role. Worked on a marketplace for crypto automation tools (trading bots, whitelist tooling), owning the <strong>frontend</strong> and <strong>Telegram bots</strong> under strict senior code review. First hands-on Web3 delivery.",
     startDate: "2023-03",
     endDate: "2024-04",
     images: [
@@ -75,10 +77,11 @@ export const allProjects = {
   },
   vitrinagram: {
     title: "Vitrinagram",
-    role: "Fullstack",
-    shortDescription: "Full-stack feature delivery across frontend and backend.",
+    role: "Integrations → Frontend → Product",
+    shortDescription:
+      "Store builder running in web and Telegram Mini Apps; integrations, then frontend and product.",
     fullDescription:
-      "With some solid experience already under my belt, I joined the team to handle a wide variety of tasks. I worked across the entire stack, shifting smoothly between frontend and backend development to deliver features end-to-end.",
+      "E-commerce store builder where every store ran in both <strong>web</strong> and <strong>Telegram Mini Apps</strong>. Started on integrations (delivery, payments, third-party CRM), then took over the frontend, the landing page, and the store product itself. As the team shrank, I absorbed their responsibilities to keep delivery going.",
     startDate: "2023-09",
     endDate: "2024-11",
     images: [
@@ -120,10 +123,11 @@ export const allProjects = {
   },
   tendersAi: {
     title: "Tenders AI",
-    role: "Fullstack",
-    shortDescription: "Lead frontend plus an NLP parser for product specs.",
+    role: "Lead Frontend",
+    shortDescription:
+      "Lead frontend (team 5–9): platform, notifications service, and an NER pipeline for specs.",
     fullDescription:
-      "Served as the Lead Frontend Developer. During a team creative block, I stepped up and brought an innovative solution by diving into NLP. I successfully (yet accidentally 😆) implemented an AI feature that recognized and parsed freely-written product specifications, which helped the project move forward.",
+      "Led the frontend in a <strong>5–9 person team</strong> with two frontend engineers. Shipped the landing page, the platform, a notifications service, and an <strong>NER pipeline</strong> that extracted product specs from raw text into structured formats.",
     startDate: "2024-11",
     endDate: "2025-11",
     images: [],
@@ -141,9 +145,9 @@ export const allProjects = {
   helloClient: {
     title: "HelloClient",
     role: "Fullstack",
-    shortDescription: "Large mature product; features shipped end to end.",
+    shortDescription: "End-to-end feature work on a large product. Under NDA.",
     fullDescription:
-      "Working on a large, mature product: shipping new features while keeping quality strict and the existing codebase intact.",
+      "End-to-end feature development on a large, mature product: shipping features while keeping quality strict and the existing codebase stable. Details under <strong>NDA</strong>.",
     startDate: "2025-11",
     endDate: null,
     images: [],
