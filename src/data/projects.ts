@@ -11,7 +11,7 @@ export const allProjects = {
     fullDescription:
       "Started my developer journey here to gain real hands-on experience. I built various small-to-medium projects for clients, mostly focusing on <strong>Telegram bots</strong>, responsive <strong>landing pages</strong>, and <strong>Telegram Mini Apps</strong> (TMA). It was a great time to learn how to code, solve real problems, and work with clients.",
     startDate: "2021-09",
-    endDate: "2023-02",
+    endDate: "2023-03",
     images: [
       {
         file: "freelance/trading-school.png",
@@ -39,12 +39,12 @@ export const allProjects = {
   },
   cryptoSofters: {
     title: "Crypto Softers",
-    role: "Fullstack",
+    role: "Fullstack (Full-time → Part-time)",
     shortDescription: "First team role; Web3 product work under code review.",
     fullDescription:
-      "My first experience working in a real development team. Working under the guidance of an experienced developer helped me level up my skills quickly through tasks and code reviews. This is also where I got my first hands-on experience with Web3 technologies.",
-    startDate: "2023-02",
-    endDate: "2023-08",
+      "My first real team role — started full-time, building the landing page, Telegram bots and core platform features under strict code review from a senior developer. When Vitrinagram started, I moved to part-time and kept both going. This is also where Web3 stopped being theory.",
+    startDate: "2023-03",
+    endDate: "2024-04",
     images: [
       {
         file: "crypto-softers/landing.png",
@@ -79,8 +79,8 @@ export const allProjects = {
     shortDescription: "Full-stack feature delivery across frontend and backend.",
     fullDescription:
       "With some solid experience already under my belt, I joined the team to handle a wide variety of tasks. I worked across the entire stack, shifting smoothly between frontend and backend development to deliver features end-to-end.",
-    startDate: "2023-08",
-    endDate: "2024-05",
+    startDate: "2023-09",
+    endDate: "2024-11",
     images: [
       {
         file: "vitrinagram/builder.png",
@@ -124,7 +124,7 @@ export const allProjects = {
     shortDescription: "Lead frontend plus an NLP parser for product specs.",
     fullDescription:
       "Served as the Lead Frontend Developer. During a team creative block, I stepped up and brought an innovative solution by diving into NLP. I successfully (yet accidentally 😆) implemented an AI feature that recognized and parsed freely-written product specifications, which helped the project move forward.",
-    startDate: "2024-05",
+    startDate: "2024-11",
     endDate: "2025-11",
     images: [],
     stack: [
@@ -141,21 +141,13 @@ export const allProjects = {
   helloClient: {
     title: "HelloClient",
     role: "Fullstack",
-    shortDescription: "Large mature product; backend depth and Postgres tuning.",
+    shortDescription: "Large mature product; features shipped end to end.",
     fullDescription:
-      "Working on a large, mature product, consistently shipping new features while maintaining strict quality control and optimization standards. This fast-paced yet stable environment allowed me to dive much deeper into the backend, mastering complex architectural trade-offs and optimizing PostgreSQL.",
+      "Working on a large, mature product: shipping new features while keeping quality strict and the existing codebase intact.",
     startDate: "2025-11",
     endDate: null,
     images: [],
-    stack: [
-      technologies.react,
-      technologies.tailwind,
-      technologies.reactAria,
-      technologies.bun,
-      technologies.postgres,
-      technologies.rpc,
-      technologies.tanstack,
-    ],
+    stack: [],
   },
 } satisfies Record<string, Omit<Project, "id">>;
 

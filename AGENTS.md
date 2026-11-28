@@ -57,6 +57,9 @@ This file defines how AI agents should work in this repository. Rules here apply
 10. **Finish every code change with checks.**
     After the last edit, run `bun run typecheck` and `bun run lint:fix`. Do not report completion while either fails.
 
+11. **Never commit or push unless the user asks.**
+    Prepare changes and report them. Run `git commit` only on an explicit request, `git push` only on a separate one. Never amend a commit that already exists on a remote.
+
 ## Documentation
 
 This is an Astro project. Astro is not a traditional SPA framework: it ships zero client-side JavaScript by default, renders static HTML/CSS at build time or on the server (Islands Architecture), and hydrates interactive UI islands selectively via client:* directives. Do not port SPA or client-first patterns.

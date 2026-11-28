@@ -9,10 +9,15 @@ const TYPE_LABELS: Record<TechnologyType, string> = {
   "data-and-ai": "Data & AI",
 };
 
-const groups = getGroupedTechnologyStats().map((group) => ({
-  label: TYPE_LABELS[group.technologyType],
-  items: [...group.technologies].sort((a, b) => b.projectsCount - a.projectsCount),
-}));
+// Tools with no project carry no signal and would render as empty bars.
+const groups = getGroupedTechnologyStats()
+  .map((group) => ({
+    label: TYPE_LABELS[group.technologyType],
+    items: group.technologies
+      .filter((item) => item.projectsCount > 0)
+      .sort((a, b) => b.projectsCount - a.projectsCount),
+  }))
+  .filter((group) => group.items.length > 0);
 
 const max = Math.max(
   1,
