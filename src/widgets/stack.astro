@@ -32,7 +32,7 @@ const groups = TIERS.map((tier) => ({
   <div class="mt-10 border-t border-border">
     {groups.map((group) => (
       <details class="group border-b border-border" open={group.tier === "primary"}>
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 transition-colors hover:text-link [&::-webkit-details-marker]:hidden">
           <div class="flex items-baseline gap-3">
             <span class="text-xl font-medium">{group.label}</span>
             <span class="text-sm text-muted-foreground">{group.items.length}</span>

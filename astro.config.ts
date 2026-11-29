@@ -13,6 +13,11 @@ export default defineConfig({
     sitemap({ filter: (page) => !page.includes("/404") && !page.endsWith(".md") }),
   ],
 
+  // Default github-dark comments fail AA on our background; the high-contrast variant passes.
+  markdown: {
+    shikiConfig: { theme: "github-dark-high-contrast" },
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

@@ -61,6 +61,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-accent: var(--primary-accent);
+  --color-link: var(--link);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-accent: var(--secondary-accent);
@@ -132,6 +133,8 @@
   --primary-hover: #1e40af;
   --primary-foreground: #ffffff;
   --primary-accent: var(--primary-hover);
+  /* Text links share the primary hue, but need their own value to pass AA. */
+  --link: #1d4ed8;
   --secondary: #e2e8f0;
   --secondary-foreground: #0f172a;
   --secondary-accent: #0f172a;
@@ -181,6 +184,7 @@
   --primary-hover: #60a5fa;
   --primary-foreground: #ffffff;
   --primary-accent: var(--primary-hover);
+  --link: #60a5fa;
   --secondary: #1e293b;
   --secondary-foreground: #f8fafc;
   --secondary-accent: #f8fafc;
