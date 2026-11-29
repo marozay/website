@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
+import ForAgents from "@/components/for-agents.astro";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -67,6 +68,8 @@ const articleJson = JSON.stringify({
         <Content />
       </div>
     </div>
+
+    <ForAgents class="mt-12" />
   </main>
 </Layout>
 

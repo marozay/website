@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
+import ForAgents from "@/components/for-agents.astro";
 import CaseCard from "@/components/case-card.astro";
 import {
   Breadcrumb,
@@ -68,5 +69,7 @@ const others = cases.filter((entry) => !entry.data.pinned);
     ) : (
       <p class="mt-10 text-muted-foreground">Cases are being written.</p>
     )}
+
+    <ForAgents class="mt-12" />
   </main>
 </Layout>

@@ -7,11 +7,12 @@ import Story from "@/widgets/story.astro";
 import Stack from "@/widgets/stack.astro";
 import About from "@/widgets/about.astro";
 import Contact from "@/widgets/contact.astro";
+import ForAgents from "@/components/for-agents.astro";
 ---
 
 <Layout>
   <main class="relative min-h-screen pt-24">
-    <div class="absolute inset-0">
+    <div class="pointer-events-none absolute inset-0">
       <DotGrid />
     </div>
 
@@ -36,5 +37,7 @@ import Contact from "@/widgets/contact.astro";
     </div>
 
     <Contact />
+
+    <ForAgents class="mx-auto w-full max-w-screen-2xl px-4 pb-8 md:px-8 lg:px-12" />
   </main>
 </Layout>

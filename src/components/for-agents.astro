@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["relative text-xs text-muted-foreground", className]}>
+  For agents:{" "}
+  <a href="/llms.txt" class="underline underline-offset-2 transition-colors hover:text-foreground">
+    llms.txt
+  </a>
+</p>
