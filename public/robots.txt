@@ -1,3 +1,4 @@
+# LLM index: https://egormorozov.dev/llms.txt
 User-agent: *
 Allow: /
 
