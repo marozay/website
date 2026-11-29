@@ -4,7 +4,12 @@ import { projects } from "@/data/projects";
 import { formatDate, formatDuration } from "@/lib/format";
 ---
 
-<h2 class="text-3xl font-semibold">Story</h2>
+<div class="flex flex-wrap items-baseline justify-between gap-3">
+  <h2 class="text-3xl font-semibold">Story</h2>
+  <a href="/cases" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+    All cases →
+  </a>
+</div>
 
 <ul class="relative mt-10 flex flex-col gap-4 py-6 md:gap-0 md:[&>li+li]:-mt-24 before:absolute before:top-0 before:left-2 before:block before:h-full before:w-px before:bg-[linear-gradient(to_bottom,transparent,var(--border)_2.5rem,var(--border)_calc(100%-2.5rem),transparent)] md:before:left-1/2 md:before:-translate-x-1/2">
   {Object.values(projects).map((project) => (

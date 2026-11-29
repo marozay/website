@@ -92,7 +92,7 @@ const allTechnologies = {
     description: "JavaScript runtime for servers.",
     iconUrl: "",
     source: "https://nodejs.org",
-    tier: "occasional",
+    tier: "primary",
   },
   bun: {
     title: "Bun",

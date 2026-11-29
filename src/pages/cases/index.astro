@@ -1,0 +1,72 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import CaseCard from "@/components/case-card.astro";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/breadcrumb";
+
+const cases = (await getCollection("cases", (entry) => !entry.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const pinned = cases.filter((entry) => entry.data.pinned);
+const others = cases.filter((entry) => !entry.data.pinned);
+---
+
+<Layout title="Cases — Egor Morozov">
+  <main class="mx-auto w-full max-w-screen-2xl px-4 pt-24 pb-16 md:px-8 lg:px-12">
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Cases</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+
+    <header class="mt-6 border-b border-border pb-6">
+      <h1 class="text-4xl font-semibold">Cases</h1>
+      <p class="mt-3 max-w-2xl text-foreground/80">
+        Selected work with context, decisions, and trade-offs. Written up as depth, not a list of
+        features.
+      </p>
+    </header>
+
+    {cases.length > 0 ? (
+      <div class="flex flex-col gap-12">
+        {pinned.length > 0 && (
+          <section class="mt-10">
+            <h2 class="text-2xl font-semibold">Pinned</h2>
+            <ul class="mt-5 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {pinned.map((entry) => (
+                <CaseCard entry={entry} />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {others.length > 0 && (
+          <section class={pinned.length > 0 ? "" : "mt-10"}>
+            <h2 class="text-2xl font-semibold">All cases</h2>
+            <ul class="mt-5 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {others.map((entry) => (
+                <CaseCard entry={entry} />
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    ) : (
+      <p class="mt-10 text-muted-foreground">Cases are being written.</p>
+    )}
+  </main>
+</Layout>

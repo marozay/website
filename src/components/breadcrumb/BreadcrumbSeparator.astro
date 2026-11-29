@@ -1,0 +1,19 @@
+---
+import { ChevronRightIcon } from "@lucide/astro";
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"li">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<li
+  role="presentation"
+  aria-hidden="true"
+  class:list={["text-muted-foreground/70 [&>svg]:size-3.5", className]}
+  {...rest}
+>
+  <slot>
+    <ChevronRightIcon />
+  </slot>
+</li>

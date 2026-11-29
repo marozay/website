@@ -4,6 +4,7 @@ import { Font, getImage } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { ThemeInitScript } from "@starwind-ui/astro/theme";
 import Header from "@/widgets/header.astro";
+import Footer from "@/widgets/footer.astro";
 import noise from "@/assets/white-noise.webp";
 
 export interface Props {
@@ -79,11 +80,13 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-jetbrains-mono" preload />
     <title>{title}</title>
+    <slot name="head" />
     <script type="application/ld+json" set:html={personJson} />
   </head>
 
   <body style={`--grain-image: url('${grain.src}')`}>
     <Header />
     <slot />
+    <Footer />
   </body>
 </html>
