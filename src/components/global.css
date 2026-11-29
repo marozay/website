@@ -185,7 +185,8 @@
   --secondary-foreground: #f8fafc;
   --secondary-accent: #f8fafc;
   --muted: #1e293b;
-  --muted-foreground: #64748b;
+  /* slate-400 keeps muted text above AA on the dark background and header overlay. */
+  --muted-foreground: #94a3b8;
   /* Salmon on dark needs dark text; white would drop to 2.8:1. */
   --accent: #34d399;
   --accent-foreground: #0f172a;
