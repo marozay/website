@@ -1,0 +1,100 @@
+---
+title: CryptoStars
+role: Frontend
+period: "2022"
+summary: Telegram Stars launchpad; the team chose 10-second polling over WebSockets to keep server memory predictable under load.
+order: 3
+pinned: true
+draft: false
+---
+
+**TL;DR** — A crypto-token launchpad inside Telegram, paid with Telegram Stars. On launch, the
+backend risked disk I/O saturation that could take the whole application down. The team weighed
+polling against WebSockets and chose 10-second polling to keep server memory predictable. I built
+the frontend and the polled event feed.
+
+## Context
+
+A launchpad for a crypto token, distributed as a Telegram Mini App. Token purchases went through
+Telegram Stars, so the whole funnel lived inside Telegram. Team: two backend engineers, a product
+owner, and me on the frontend.
+
+## Problem
+
+The launch was expected to bring roughly 40,000 users within a short window. The immediate risk was
+not request count but disk I/O on the backend: saturation there would stall the whole application.
+A live event feed was part of the product, and a naive realtime implementation would add server
+pressure at the worst possible moment.
+
+## Approach
+
+The team weighed two ways to deliver live updates:
+
+| Option      | Trade-off                                                                                           |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| WebSockets  | Lower latency, but one persistent connection per user and per-connection memory on a Python backend |
+| 10s polling | Higher latency, but no connection state, no reconnect logic, and predictable load                   |
+
+No one argued for a side; we compared the costs and picked polling. That left the frontend with a
+different job: make a 10-second feed feel alive without adding load.
+
+## Build
+
+Two frontend decisions made polling acceptable:
+
+- **Dedupe by event id.** Overlapping polls can return the same entry, so entries are filtered
+  before rendering.
+- **Paced reveal.** A single poll can return several new log entries. Rendering them as one batch
+  broke the reading flow, so entries queued up and appeared one at a time.
+
+```ts
+// Illustrative example, not production code
+function usePolledLogs(fetchLogs: () => Promise<LogEntry[]>, intervalMs = 10_000) {
+  const seen = useRef(new Set<string>());
+  const [queue, setQueue] = useState<LogEntry[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const tick = async () => {
+      const batch = await fetchLogs();
+      if (cancelled) return;
+      const fresh = batch.filter((entry) => !seen.current.has(entry.id));
+      fresh.forEach((entry) => seen.current.add(entry.id));
+      setQueue((current) => [...current, ...fresh]);
+    };
+
+    const id = setInterval(tick, intervalMs);
+    void tick();
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [fetchLogs, intervalMs]);
+
+  // Reveal one entry at a time so a burst does not dump at once.
+  useEffect(() => {
+    if (queue.length === 0) return;
+    const id = setTimeout(() => setQueue((current) => current.slice(1)), 300);
+    return () => clearTimeout(id);
+  }, [queue]);
+
+  return queue[0] ?? null;
+}
+```
+
+The API contract was defined in Swagger (OpenAPI), and the frontend was built strictly against it.
+Static assets were served from our own Docker container. It did not proxy the backend, so it was
+never part of the bottleneck.
+
+## Result
+
+The application survived the ~40k spike. The disk I/O pressure was the backend engineers' problem
+and their fix, not mine. My contribution was the frontend, the polled feed, and staying involved in
+the backend side of the decision instead of treating the boundary as a wall.
+
+## Reflection
+
+Today I would use SSE instead of polling. One connection open avoids a fresh round trip and TLS
+handshake on every poll, and the Mini App allowed only a single active tab, so the server cost of
+holding that connection stayed bounded. Polling was the right call for a Python backend under disk
+pressure, but the same constraint points at a push channel, not more requests.

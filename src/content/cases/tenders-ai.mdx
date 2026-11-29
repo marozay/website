@@ -1,0 +1,67 @@
+---
+title: Tenders AI
+role: Lead Frontend
+period: 2024–2025
+summary: Procurement platform; built the initial frontend solo, led a 5–9 person team, and raised attribute recognition from 0% to ~95% with an NER pipeline.
+order: 2
+pinned: true
+draft: false
+---
+
+**TL;DR** — A platform for working with tenders. I wrote the first version of the platform alone, then
+led the frontend in a team of five to nine with two frontend engineers. I also built the extraction
+pipeline personally: attribute recognition went from zero to about 70% at the first release, and to
+about 95% after later improvements.
+
+## Context
+
+Tenders AI helps companies work with procurement documents. The platform collects tender text and
+turns it into something usable. I built the initial platform end to end, then a second frontend
+engineer joined, and later I led the frontend with two engineers reporting to me. Tasks were split
+into lanes, and the interfaces stayed consistent across the platform.
+
+## Problem
+
+Tender documents describe products as prose. The same item appears with different wording, a
+different order of attributes, and different units, which makes comparison and search painful.
+Before the extraction work, attribute recognition was effectively zero: structured data was the point
+of the product, and the product did not have it.
+
+## Approach
+
+**Platform.** Building the first version alone gave me the whole surface in my head. When the second
+engineer joined, the work split into shared components first, then parallel screens.
+
+**Notifications.** Delivery shipped as a separate service rather than living inside the platform, so
+the web app did not carry notification logic.
+
+**Extraction.** Rules would have to absorb every variant of wording and would break on the next
+supplier, so I went with a trained NER model. Hand-labeled data was the honest cost, and I led the
+labeling process with help from the team. The internals of the production pipeline stay out of this
+write-up; what follows is my part.
+
+## Build
+
+My part was the NER itself: the labeled dataset, the model, and the loop between them. The measured
+result at each step:
+
+| Stage              | Attribute recognition |
+| ------------------ | --------------------- |
+| Before             | ~0%                   |
+| First release      | ~70%                  |
+| After improvements | ~95%                  |
+
+## Result
+
+The platform, the landing page, the notifications service, and the extraction pipeline all shipped.
+Attribute recognition moved from effectively zero to about 95%, which is the number I still use when
+someone asks whether the work mattered.
+
+Keeping shared components ahead of parallel screens kept the frontend consistent while the team grew.
+
+## Reflection
+
+Today I would look seriously at an LLM-based extractor instead of a hand-trained NER model. Chinese
+providers change the economics: tokens are cheap and the sanctions burden is lower, so quality that
+cost a labeled dataset and a training loop would come for a few cents per million tokens. It is a
+dependency on a provider — a real cost, but a manageable one against the quality gain.

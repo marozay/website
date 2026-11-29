@@ -1,0 +1,75 @@
+---
+title: mikari
+role: Fullstack
+period: "2022"
+summary: One-off landing for a crypto token with an AI chat on the page, streamed from a server-side proxy.
+order: 12
+pinned: false
+draft: false
+---
+
+**TL;DR** — A one-off landing page for a crypto token, with an AI chat built directly into the page.
+The chat sat behind a small server-side proxy: the browser called it, it called the provider from a
+server in the US, and it forwarded the answer back chunk by chunk.
+
+## Context
+
+A landing page for a token sale: a single page, no product behind it, delivered and closed. At that
+time landings were short work — design to deploy often fit into a couple of hours — and the client
+wanted something interactive rather than a static poster.
+
+## Problem
+
+Two constraints pulled in different directions:
+
+- **The chat had to feel instant.** Waiting for a full answer before rendering anything made the page
+  feel broken, so the reply had to stream into the UI as it arrived.
+- **The provider was not reachable from the target region.** Direct calls from the browser would not
+  work, and the key could not live on the client anyway.
+
+## Approach
+
+The chat lived behind a Next.js API route. Server functions were not flexible enough for this: passing
+a live stream through needs control over the response itself, not a serialized return value.
+
+The route was also the proxy. The flow had three steps:
+
+- **The browser called our route.** The key never left the server.
+- **The route called the provider from the US.** The target region could not reach the provider
+  directly, so the request left from a server that could.
+- **The answer came back as a stream.** The route did not buffer it: each chunk went to the client as
+  soon as the provider sent it.
+
+## Build
+
+Forwarding the upstream body without materializing it was the whole trick:
+
+```ts
+// Illustrative example, not production code
+export async function POST(request: Request) {
+  const upstream = await fetch(PROVIDER_URL, {
+    method: "POST",
+    headers: { authorization: `Bearer ${process.env.OPENAI_KEY}` },
+    body: await request.text(),
+  });
+
+  return new Response(upstream.body, {
+    headers: { "content-type": "text/event-stream" },
+  });
+}
+```
+
+The client read the stream and appended tokens as they came. Because nothing was buffered in the
+middle, the perceived latency was the model's, not the proxy's.
+
+## Result
+
+The landing shipped as a one-off and closed with it. The reusable part was the shape: a server-side
+route that hides the key, calls the provider from a region that can reach it, and forwards the
+stream. Later AI landings were built the same way.
+
+## Reflection
+
+Landings like this are now a template and a model call away. Almost none of the frontend needs a
+person anymore; what still does is the boundary — where the key lives, what the browser is allowed to
+call, and how the stream is passed through. That part did not get easier, it just moved.

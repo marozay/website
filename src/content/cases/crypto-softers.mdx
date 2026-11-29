@@ -1,0 +1,69 @@
+---
+title: Crypto Softers
+role: Frontend & Telegram bots
+period: 2023–2024
+summary: Marketplace for crypto automation tools; first team role, a shared database with the backend, and a first Web3 payment flow.
+order: 11
+pinned: false
+draft: false
+---
+
+**TL;DR** — A marketplace for crypto automation tools and my first team role. I built the hero, an
+accessibility-heavy sidebar, the account area, and Telegram bots. The platform and the bots shared
+one database schema with the backend, and the platform's first Web3 flow — topping up a balance —
+went through wagmi and WalletConnect.
+
+## Context
+
+The product sold crypto automation tools: trading bots and whitelist tooling. It shipped as a
+landing page, a platform for buyers, and Telegram bots. Landing on Next.js, platform on React, bots
+on aiogram. Tasks were scattered and assigned by the lead, so the work moved between surfaces.
+
+## Problem
+
+Three parts were harder than the rest:
+
+- **A sidebar with unusual interaction.** Accessibility and interaction patterns did not match a
+  standard disclosure or menu pattern.
+- **A database shared with the bots.** The platform and the bots read and wrote the same data.
+- **The first Web3 flow.** Balance top-ups had to reach the chain from the browser.
+
+## Approach
+
+**Sidebar.** We did not adapt a ready-made pattern, because the behavior did not fit one. Instead we
+wrote the ARIA roles and states explicitly, matched to the actual interaction. More work than
+copying a recipe, but nothing was invented on top of semantics the screen readers already know.
+
+**Data ownership.** The backend had the decisive voice. I adapted to its schema, added tables for
+interface state as needed, and shared users and catalogue with the bots. Platform users were bound
+to a Telegram id natively, and authorization went through Telegram.
+
+**Payments.** Top-ups used wagmi with WalletConnect for the wallet connection and the transaction
+itself.
+
+```ts
+// Illustrative example, not production code
+const { sendTransactionAsync } = useSendTransaction();
+
+async function topUp(amount: bigint) {
+  const hash = await sendTransactionAsync({ to: DEPOSIT_ADDRESS, value: amount });
+  await publicClient.waitForTransactionReceipt({ hash });
+  // Balance lives on the backend, so refresh it only after the receipt.
+  await refetchBalance();
+}
+```
+
+## Result
+
+The feature set shipped on all three surfaces. For me this was the first team delivery and the first
+Web3 integration that touched real transactions. The code review was not strict, but it forced a
+habit I kept: typing hygiene as a default, not a cleanup pass.
+
+When Vitrinagram started, I moved here to part-time and ran both in parallel.
+
+## Reflection
+
+Review was the part that shaped me most, and it was the part with the weakest process. Today I would
+put automated review on every push and add tests where time allows, instead of relying on a human to
+catch what a machine can check for a few cents in tokens. The ARIA approach is the decision I would
+keep unchanged: explicit semantics beat a pattern that almost fits.

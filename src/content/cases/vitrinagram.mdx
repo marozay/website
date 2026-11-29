@@ -1,0 +1,76 @@
+---
+title: Vitrinagram
+role: Integrations → Frontend → Product
+period: 2023–2024
+summary: Store builder running as a website and a Telegram Mini App; from integrations to owning the frontend and the store product.
+order: 1
+pinned: true
+draft: false
+---
+
+**TL;DR** — Vitrinagram is an e-commerce store builder where every store ran both as a website and
+as a Telegram Mini App. I joined on integrations, then took over the frontend, then the store
+product itself. Along the way the stores moved from client-side React to Next.js, server requests
+were routed inside the cluster, and product ordering stopped rebuilding indexes on every drag.
+
+## Context
+
+A builder that let a merchant assemble a storefront and sell through two channels at once: the open
+web and Telegram Mini Apps. Integrations came first for me — delivery providers, payments, and a
+third-party CRM — then the frontend, then the store product and the landing page. As the team shrank,
+I picked up the responsibilities that were left, because the alternative was stalled delivery.
+
+## Problem
+
+The work was not one problem but a sequence of decisions, each with a reasonable counter-option.
+
+## Approach
+
+| Decision                    | Alternative                     | Why we chose it then                                                                  |
+| --------------------------- | ------------------------------- | ------------------------------------------------------------------------------------- |
+| One uniform integration API | A flexible API per provider     | Uniformity was easier to encode once and reuse everywhere                             |
+| Rewrite the platform        | Keep patching the existing one  | Little code existed and the design changed, so patchwork would have cost more         |
+| Next.js for the stores      | Keep the client-side React app  | Stores had to work on the open web and needed SEO, which client rendering cannot give |
+| SSR only on the catalogue   | SSR across the whole storefront | Most pages did not need it; static output saved server resources                      |
+
+The uniform integration API is the decision I would reverse. Providers do not share standards, so a
+uniform layer turns every outlier into an exception inside it. A flexible API with shared building
+blocks absorbs those outliers instead of hiding them.
+
+## Build
+
+Moving the stores to Next.js made room for two things: caching on the storefront and a thin backend
+for the hot path. Server-side requests went to services inside the cluster instead of leaving it, so
+internal calls did not pay for public round trips.
+
+The more interesting piece was product ordering. Ordered lists usually keep an index on a sort
+column, and reordering an item rewrites the values around it — an expensive update on every drag.
+Instead, each item held a fractional sort key, and a move rewrote only the dragged item:
+
+```sql
+-- Illustrative example, not production code
+-- Place the item between its new neighbours; everything else keeps its key.
+UPDATE products
+SET sort_key = (:previous_key + :next_key) / 2
+WHERE id = :product_id;
+```
+
+Repeated bisection shrinks the gaps until floating point runs out of room, so a cron job
+renormalises the keys periodically. The trade-off is explicit: cheap writes, one background pass to
+keep the keys healthy.
+
+## Result
+
+The platform went through the rewrite, the stores moved to Next.js with SSR limited to the catalogue,
+and the landing page shipped on the same stack. Later features, including storefront layout settings,
+I built alone: my frontend on a backend that other people had written and then left.
+
+## Reflection
+
+The landing page would be Astro today, not Next.js — it is static content with almost no
+interactivity, and Astro ships less JavaScript for exactly that shape. On the platform I would move
+from shadcn and Radix to base-ui: the primitives are more explicit about state and ownership. And
+for integrations I would start flexible and share the common pieces, rather than forcing providers
+into one shape.
+
+The ordering trick is still the decision I stand by without changes.

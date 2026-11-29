@@ -43,7 +43,7 @@ export const allProjects = {
     shortDescription:
       "Marketplace for crypto automation tools; frontend and Telegram bots under code review.",
     fullDescription:
-      "First team role. Worked on a marketplace for crypto automation tools (trading bots, whitelist tooling), owning the <strong>frontend</strong> and <strong>Telegram bots</strong> under strict senior code review. When Vitrinagram started, I moved to part-time here and ran both in parallel. First hands-on Web3 delivery.",
+      "First team role. Worked on a marketplace for crypto automation tools (trading bots, whitelist tooling), owning the <strong>frontend</strong> and <strong>Telegram bots</strong> under code review. When Vitrinagram started, I moved to part-time here and ran both in parallel. First hands-on Web3 delivery.",
     startDate: "2023-03",
     endDate: "2024-04",
     images: [

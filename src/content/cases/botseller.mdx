@@ -1,0 +1,68 @@
+---
+title: Botseller
+role: Frontend
+period: "2023"
+summary: Admin panel for configuring AI bots, built inside a client-mandated paid MUI kit on top of an existing Swagger API.
+order: 10
+pinned: false
+draft: false
+---
+
+**TL;DR** — An internal admin panel for a business-automation company: managers configure AI bots
+that handle customer conversations. The client had already shipped the backend and mandated a paid
+MUI kit with no alternatives. I built five to seven screens inside that constraint, including a chat
+tester wired to their self-hosted model.
+
+## Context
+
+Botseller automates routine business work with AI bots. The admin panel let managers create
+companies, add employees, define bots per company, and tune each bot: system prompts, RAG prompts,
+temperature, effort, and similar parameters. The client's own backend team built the API first and
+handed over a Swagger contract. I owned the frontend.
+
+## Problem
+
+Two constraints defined the work:
+
+- **A fixed kit.** The client had bought a paid MUI template and refused any other UI library. The
+  kit is productized rather than headless, so it fits default cases and resists specific ones.
+- **A contract I did not design.** The API was already built; the frontend followed the Swagger
+  definition.
+
+The hard part was not the CRUD. It was the places where the product needed behavior the kit does not
+model.
+
+## Approach
+
+I stayed inside the kit instead of fighting it, and treated every deviation as a small, local hack:
+
+| Requirement                  | Kit limitation                                | Cost of the workaround                         |
+| ---------------------------- | --------------------------------------------- | ---------------------------------------------- |
+| Dialog overlay tuned for iOS | Overlay internals assume desktop behavior     | Style overrides coupled to component internals |
+| Specific input behavior      | The input component owns its own state        | Extra wrappers and event interception          |
+| Custom bot settings layout   | Grid and spacing rules come from the template | Local overrides that drift away from the theme |
+
+Each workaround worked, and each one carried a small risk: a kit upgrade could break it silently. I
+flagged that trade-off instead of hiding it.
+
+The bot tester was the one place with a real integration. Testing a bot means opening a conversation
+with it. The model was the client's own self-hosted deployment, not a public provider: no API key,
+just an endpoint behind authorization. The chat client sent the bot settings with the request and
+rendered the reply in the conversation thread.
+
+## Result
+
+The admin shipped with the screens the client asked for, on the stack they mandated. The cost is
+documented rather than hidden: the custom parts are hacks that depend on MUI internals and can break
+on upgrade.
+
+This is the clearest case I have where the tool was decided before the problem was understood.
+
+## Reflection
+
+Today I would push for base-ui and argue for it as a strategic decision, not a preference. Headless
+primitives cost more at the start and pay back every time a requirement leaves the default path.
+With a productized kit, every edge case becomes a patch; with headless components, it is just code.
+
+The client's constraint was rational from their side — they had already paid for the kit — but it
+priced future work into the present. That is the conversation I would open on day one.
