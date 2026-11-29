@@ -1,6 +1,5 @@
 import type { Project } from "./projects.types";
 import { technologies } from "./technologies";
-import type { Technology, TechnologyType } from "./technologies.types";
 
 /** Single source for engagements. */
 export const allProjects = {
@@ -72,7 +71,7 @@ export const allProjects = {
       technologies.openapi,
       technologies.web3,
       technologies.python,
-      technologies.reactQuery,
+      technologies.tanstack,
     ],
   },
   vitrinagram: {
@@ -159,35 +158,3 @@ export const allProjects = {
 export const projects: Record<string, Project> = Object.fromEntries(
   Object.entries(allProjects).map(([id, proj]) => [id, { ...proj, id: id }]),
 );
-
-interface TechnologyGroupStats {
-  technologyType: TechnologyType;
-  technologies: {
-    technology: Technology;
-    projectsCount: number;
-  }[];
-}
-
-export function getGroupedTechnologyStats(): TechnologyGroupStats[] {
-  const projectValues = Object.values(projects);
-  const technologyValues = Object.values(technologies);
-  const uniqueGroups = new Set(technologyValues.map((tech) => tech.type));
-
-  return [...uniqueGroups].map((techType) => ({
-    technologyType: techType,
-    technologies: technologyValues
-      .filter((tech) => tech.type === techType)
-      .map((tech) => {
-        let projectsCount = 0;
-        for (const project of projectValues) {
-          if (project.stack.find((stack) => stack.id === tech.id)) {
-            projectsCount += 1;
-          }
-        }
-        return {
-          technology: tech,
-          projectsCount: projectsCount,
-        };
-      }),
-  }));
-}

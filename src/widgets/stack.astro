@@ -1,62 +1,59 @@
 ---
+import { ChevronDownIcon } from "@lucide/astro";
 import Section from "@/components/ui/section.astro";
-import { getGroupedTechnologyStats } from "@/data/projects";
-import type { TechnologyType } from "@/data/technologies.types";
+import { Badge } from "@/components/badge";
+import { technologies } from "@/data/technologies";
+import type { StackTier } from "@/data/technologies.types";
 
-const TYPE_LABELS: Record<TechnologyType, string> = {
-  frontend: "Frontend",
-  backend: "Backend",
-  "data-and-ai": "Data & AI",
-};
+const TIERS: { tier: StackTier; label: string; description: string }[] = [
+  { tier: "primary", label: "Primary", description: "Day-to-day tools I reach for first." },
+  { tier: "occasional", label: "Occasional", description: "Used on specific projects." },
+  { tier: "touched", label: "Touched", description: "Have worked with, not a focus." },
+  {
+    tier: "other",
+    label: "Also explored",
+    description: "Used in smaller doses or experimented with.",
+  },
+];
 
-// Tools with no project carry no signal and would render as empty bars.
-const groups = getGroupedTechnologyStats()
-  .map((group) => ({
-    label: TYPE_LABELS[group.technologyType],
-    items: group.technologies
-      .filter((item) => item.projectsCount > 0)
-      .sort((a, b) => b.projectsCount - a.projectsCount),
-  }))
-  .filter((group) => group.items.length > 0);
-
-const max = Math.max(
-  1,
-  ...groups.flatMap((group) => group.items.map((item) => item.projectsCount)),
-);
-
-const width = (count: number): string => `${((count / max) * 100).toFixed(1)}%`;
+const groups = TIERS.map((tier) => ({
+  ...tier,
+  items: Object.values(technologies).filter((tech) => tech.tier === tier.tier),
+})).filter((group) => group.items.length > 0);
 ---
 
 <Section id="stack" class="relative scroll-mt-24 px-4 py-10 md:px-8 lg:px-12">
   <h2 class="text-3xl font-semibold">Stack</h2>
   <p class="mt-3 max-w-2xl text-foreground/80">
-    What I build with, grouped by layer. The bar shows how many projects each tool carried.
+    What I build with, grouped by how often I use it: from daily drivers to tools I have only
+    touched.
   </p>
 
-  <div class="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+  <div class="mt-10 border-t border-border">
     {groups.map((group) => (
-      <div class="border-t border-border pt-6">
-        <h3 class="lead-label text-sm font-medium tracking-[0.2em] uppercase">{group.label}</h3>
+      <details class="group border-b border-border" open={group.tier === "primary"}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+          <div class="flex items-baseline gap-3">
+            <span class="text-xl font-medium">{group.label}</span>
+            <span class="text-sm text-muted-foreground">{group.items.length}</span>
+          </div>
+          <ChevronDownIcon class="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+        </summary>
 
-        <ul class="mt-6 flex flex-col gap-4">
-          {group.items.map((item) => (
-            <li class="group" title={item.technology.description}>
-              <div class="flex items-baseline justify-between gap-3">
-                <span class="text-lg">{item.technology.title}</span>
-                <span class="text-sm whitespace-nowrap text-muted-foreground">
-                  {item.projectsCount} {item.projectsCount === 1 ? "project" : "projects"}
-                </span>
-              </div>
-              <div class="mt-2 h-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
-                <span
-                  class="block h-full rounded-full bg-primary/60 transition-colors group-hover:bg-primary"
-                  style={`width:${width(item.projectsCount)}`}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+        <div class="pb-6">
+          <p class="text-sm text-muted-foreground">{group.description}</p>
+
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li>
+                <Badge tone="neutral" appearance="outline" size="md" title={item.description}>
+                  {item.title}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
     ))}
   </div>
 </Section>

@@ -1,5 +1,5 @@
-/** Skill area used for grouping. */
-export type TechnologyType = "frontend" | "backend" | "data-and-ai";
+/** Curated usage tier for the stack section. */
+export type StackTier = "primary" | "occasional" | "touched" | "other";
 
 /** Tool referenced by project stacks. */
 export interface Technology {
@@ -13,6 +13,6 @@ export interface Technology {
   iconUrl: string;
   /** Homepage or repository URL. */
   source: string;
-  /** Skill area for grouping. */
-  type: TechnologyType;
+  /** Curated usage tier for the stack section. */
+  tier: StackTier;
 }
