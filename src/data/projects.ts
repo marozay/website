@@ -133,7 +133,7 @@ export const allProjects = {
     stack: [
       technologies.react,
       technologies.tailwind,
-      technologies.baseui,
+      technologies.shadcnRadix,
       technologies.python,
       technologies.spacy,
       technologies.mongo,
