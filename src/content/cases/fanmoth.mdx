@@ -1,0 +1,75 @@
+---
+title: Fanmoth
+role: Design notes · Solo
+period: "2025–"
+summary: "Design notes for a pet project that is not shipped: realtime editing, job queues, auth, and search, each chosen against a cheaper default."
+order: 4
+pinned: false
+draft: false
+---
+
+**Status** — Design notes, not a case study. Fanmoth is a pet project in early development: mocked
+handlers, no tests, paused and now resuming. This page records decisions and their trade-offs, not
+shipped results. Source is available on request; the product idea stays out of it.
+
+**TL;DR** — A pet project built on Solid 2, Elysia, Postgres, and a typed RPC layer, with Lexical for
+the editor. Four decisions define it: an append-only log for realtime editing, two job queues instead
+of one, authorization in Dragonfly with a Postgres copy for the UI, and pgroonga for search instead of
+a separate search service.
+
+## Context
+
+I build it solo, outside work, as a place to make decisions a product codebase rarely lets you make
+cleanly. Client on Solid 2, server on Elysia, Postgres for data, Dragonfly planned for hot state,
+Lexical for the editor, typed RPC between client and server.
+
+## Decisions
+
+### Realtime editing: append-only log, not in-place updates
+
+Collaborative editing, the way Notion does it. An in-place update of a document row is effectively a
+delete plus an insert for Postgres: a new tuple, a dead tuple, and pressure on autovacuum. At a high
+edit rate that drowns the table. So edits append to a log, and a scheduled job normalizes the log into
+the current state.
+
+The trade-off is real: reads reconstruct state, the log grows, and the normalizer has to be correct.
+I chose it because write throughput matters more than read simplicity here.
+
+### Queues: one fast, one reliable
+
+I looked for a single queue that is both fast and reliable and concluded that no single option wins
+both. The queue split in two:
+
+- **BullMQ** — non-critical work where speed matters.
+- **graphile-worker** on Postgres — payments and cron jobs, where losing a job is not an option.
+
+Enqueue is transactional: a job is inserted in the same transaction as the state change that created
+it, so a queue entry cannot exist without its cause.
+
+### Auth: Dragonfly as the working store, Postgres as the copy
+
+Authorization sits on almost every request, so it is the hottest path in the system. Session logic
+lives in Dragonfly, chosen for sharding and throughput. Postgres keeps a copy of sessions for the UI —
+a state and representation split.
+
+The copy can lag, and a stale read is an acceptable failure here. That is the whole reason the split
+is allowed.
+
+### Search: pgroonga, not Elasticsearch
+
+`LIKE` is not enough, and a separate search cluster costs money and attention. pgroonga keeps search
+inside Postgres and handles spelling-level matching with trigrams.
+
+The trade-off: it matches by spelling, not by meaning. Accepted, because the alternative was another
+service to run.
+
+## What is not proven
+
+Performance and memory numbers for this design are hypotheses until measured. There are no benchmarks
+yet, and tests arrive with the implementation. Treat the page as a plan, not as evidence.
+
+## Reflection
+
+The project is also an argument about shape: four decisions, one database at the centre, and a service
+only where it buys something specific. Fewer moving parts is not laziness — it is a choice to keep the
+mental model small enough to hold.
