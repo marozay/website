@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import Section from "@/components/ui/section.astro";
+import portrait from "@/assets/about/portrait.jpg";
 ---
 
 <Section class="px-4 py-10 md:px-8 lg:px-12">
@@ -60,13 +62,15 @@ import Section from "@/components/ui/section.astro";
       </dl>
     </div>
 
-    <div class="relative flex aspect-4/5 w-full items-center justify-center overflow-hidden rounded-lg border border-border bg-surface">
-      <span class="text-[8rem] leading-none font-semibold tracking-tighter text-foreground/10 select-none">
-        EM
-      </span>
-      <span class="absolute bottom-4 left-4 text-xs tracking-[0.2em] text-muted-foreground uppercase">
-        Egor Morozov
-      </span>
+    <div class="relative aspect-4/5 w-full overflow-hidden rounded-lg border border-border bg-surface">
+      <Image
+        src={portrait}
+        alt="Egor Morozov"
+        widths={[400, 800]}
+        sizes="(min-width: 1024px) 33vw, 100vw"
+        class="h-full w-full object-cover"
+        loading="lazy"
+      />
     </div>
   </div>
 </Section>

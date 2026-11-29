@@ -1,14 +1,16 @@
 ---
+import { Image } from "astro:assets";
 import { ChevronsDownIcon, HandIcon } from "@lucide/astro";
 import ButtonLink from "@/components/ui/button-link.astro";
 import Section from "@/components/ui/section.astro";
 import GithubIcon from "@/components/icons/github.astro";
 import TelegramIcon from "@/components/icons/telegram.astro";
+import working from "@/assets/hero/working.png";
 ---
 
 <Section class="px-4 md:px-12 2xl:px-16">
-  <div class="relative flex h-[clamp(0px,calc(100svh-10rem),640px)] flex-col justify-between gap-6 pt-8 lg:flex-row lg:items-center lg:pt-0">
-    <div class="shrink-0">
+  <div class="relative flex flex-col gap-0 overflow-hidden pt-4 lg:h-[clamp(0px,calc(100svh-10rem),640px)] lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:pt-0">
+    <div class="relative z-10 lg:shrink-0">
       <h1 class="font-medium">
         <span class="block text-[clamp(1.5rem,7.5vw,3rem)] md:text-[clamp(3rem,6vw,3.75rem)] lg:text-[clamp(2.5rem,4.8vw,3.75rem)] 2xl:text-6xl">
           Fullstack Developer
@@ -68,10 +70,28 @@ import TelegramIcon from "@/components/icons/telegram.astro";
       </div>
     </div>
 
+    <div class="relative flex w-full justify-center lg:absolute lg:inset-y-0 lg:right-0 lg:block lg:w-[46%]">
+      <div class="relative -mt-4 -mb-8 aspect-[3/4] w-[72%] max-w-[320px] sm:w-[55%] sm:max-w-[360px] lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:mb-0 lg:h-[106%] lg:w-auto lg:max-w-none xl:h-[120%]">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-[45%] left-1/2 hidden h-[62%] w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(96,165,250,0.28),rgba(96,165,250,0.12),transparent_72%)] blur-2xl dark:lg:block"
+        ></div>
+
+        <Image
+          src={working}
+          alt="Egor Morozov working on a laptop"
+          widths={[320, 480, 720, 1080]}
+          sizes="(min-width: 1024px) 52vw, 72vw"
+          class="relative h-full w-full object-contain select-none"
+          loading="eager"
+        />
+      </div>
+    </div>
+
     <a
       href="#story"
       aria-label="Scroll to story"
-      class="absolute inset-x-0 bottom-2 flex justify-center text-muted-foreground transition-colors hover:text-foreground"
+      class="absolute inset-x-0 bottom-2 hidden justify-center text-muted-foreground transition-colors hover:text-foreground lg:flex"
     >
       <ChevronsDownIcon class="size-6 animate-peek motion-reduce:animate-none" />
     </a>
