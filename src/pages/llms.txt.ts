@@ -39,6 +39,7 @@ export const GET: APIRoute = async () => {
 - Location: Remote, UTC+3
 - Availability: open to fullstack roles, consulting, code reviews, side projects
 - Languages: TypeScript, Python
+- English: B1
 
 ## Focus stack
 

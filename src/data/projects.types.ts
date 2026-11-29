@@ -31,4 +31,6 @@ export interface Project {
   images: ProjectImage[];
   /** Tools used on project. */
   stack: Technology[];
+  /** Case slugs linked from this card; empty when no case exists. */
+  cases: string[];
 }

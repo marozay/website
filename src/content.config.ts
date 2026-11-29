@@ -9,6 +9,7 @@ const cases = defineCollection({
     role: z.string(),
     period: z.string(),
     summary: z.string(),
+    kind: z.enum(["case", "notes"]).default("case"),
     order: z.number().default(0),
     pinned: z.boolean().default(false),
     draft: z.boolean().default(false),

@@ -12,6 +12,7 @@ export const allProjects = {
       "Independent client work across many projects — Telegram bots, landing pages, and Mini Apps. Two highlights: with a backend developer, a launchpad with interactive 3D and a realtime pay chat that held a <strong>40k-user spike</strong> on launch; and a Binance trading bot, where the API had no stop-loss order, so I found a workaround and shipped it.",
     startDate: "2021-09",
     endDate: "2023-03",
+    cases: ["cryptostars", "botseller", "mikari"],
     images: [
       {
         file: "freelance/trading-school.png",
@@ -46,6 +47,7 @@ export const allProjects = {
       "First team role. Worked on a marketplace for crypto automation tools (trading bots, whitelist tooling), owning the <strong>frontend</strong> and <strong>Telegram bots</strong> under code review. When Vitrinagram started, I moved to part-time here and ran both in parallel. First hands-on Web3 delivery.",
     startDate: "2023-03",
     endDate: "2024-04",
+    cases: ["crypto-softers"],
     images: [
       {
         file: "crypto-softers/landing.png",
@@ -83,6 +85,7 @@ export const allProjects = {
       "E-commerce store builder where every store ran in both <strong>web</strong> and <strong>Telegram Mini Apps</strong>. Started on integrations (delivery, payments, third-party CRM), then took over the frontend, the landing page, and the store product itself. As the team shrank, I absorbed their responsibilities to keep delivery going.",
     startDate: "2023-09",
     endDate: "2024-11",
+    cases: ["vitrinagram"],
     images: [
       {
         file: "vitrinagram/builder.png",
@@ -129,6 +132,7 @@ export const allProjects = {
       "Led the frontend in a <strong>5–9 person team</strong> with two frontend engineers. Shipped the landing page, the platform, a notifications service, and an <strong>NER pipeline</strong> that extracted product specs from raw text into structured formats.",
     startDate: "2024-11",
     endDate: "2025-11",
+    cases: ["tenders-ai"],
     images: [],
     stack: [
       technologies.react,
@@ -149,6 +153,7 @@ export const allProjects = {
       "End-to-end feature development on a large, mature product: shipping features while keeping quality strict and the existing codebase stable. Details under <strong>NDA</strong>.",
     startDate: "2025-11",
     endDate: null,
+    cases: [],
     images: [],
     stack: [],
   },
